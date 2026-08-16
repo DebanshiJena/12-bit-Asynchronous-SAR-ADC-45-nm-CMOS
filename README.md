@@ -1,42 +1,43 @@
+###12-bit Asynchronous SAR ADC
 Design and circuit-level analysis of a 12-bit asynchronous Successive Approximation Register (SAR) Analog-to-Digital Converter (ADC) in 45 nm CMOS technology.
 
-Overview
+##Overview
 This project explores the design of a low-power, medium-speed data converter using an asynchronous SAR architecture. The work focuses on reducing dependence on a high-frequency global clock through internally generated timing signals, while studying the trade-offs between resolution, power, speed, timing, and reliability.
 
 The ADC was designed and simulated at the transistor level using 45 nm CMOS technology models.
 
-Architecture
+##Architecture
 The proposed SAR ADC consists of:
 
-Bootstrapped Sample-and-Hold
-Capacitive DAC (CDAC)
-Dynamic StrongARM Comparator
-TSPC-based SAR Control Logic
-Internal Clock Generator
-Output Register
-Ideal DAC for verification
+-Bootstrapped Sample-and-Hold
+-Capacitive DAC (CDAC)
+-Dynamic StrongARM Comparator
+-TSPC-based SAR Control Logic
+-Internal Clock Generator
+-Output Register
+-Ideal DAC for verification
 The conversion follows a binary-search process from MSB to LSB. In the asynchronous architecture, internally generated control signals coordinate successive conversion steps rather than relying on a high-frequency global clock.
 
-Design Highlights
-Bootstrapped Sample-and-Hold
+##Design Highlights
+#Bootstrapped Sample-and-Hold
 A bootstrapped sampling circuit was designed to maintain a more constant gate-to-source voltage across the sampling transistor, improving input tracking and reducing signal-dependent distortion.
 
-Dynamic StrongARM Comparator
+#Dynamic StrongARM Comparator
 A dynamic comparator based on the StrongARM topology was implemented for high-speed, low-static-power comparison. An RS latch and XOR-based ready signal were incorporated to support self-timed operation.
 
-Capacitive DAC
+#Capacitive DAC
 A capacitive DAC was designed for charge-redistribution-based successive approximation. Its operation was studied with respect to capacitor matching, parasitic loading, switching behavior, and settling.
 
-TSPC-based SAR Logic
+#TSPC-based SAR Logic
 TSPC-based dynamic logic was explored for the SAR control circuitry, providing a high-speed and low-power implementation suitable for the asynchronous conversion architecture.
 
-Internal Clock Generator
+#Internal Clock Generator
 An internal clock-generation circuit was developed to generate the timing signals required for sampling, successive approximation, and end-of-conversion control.
 
-Output Register
+#Output Register
 An output register was designed to store the final digital conversion output and interface the SAR conversion process with the output stage.
 
-Simulation Setup
+##Simulation Setup
 Parameter	Value
 Technology	45 nm CMOS
 Supply Voltage	1 V
